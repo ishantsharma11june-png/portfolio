@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .bio {
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .skills-list, .cert-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag, .cert-tag {
+            background: #3498db;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .cert-tag {
+            background: #2ecc71;
+        }
+
+        .projects {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .project-title {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-description {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header id="profile-section">
+            <div class="loading">Loading portfolio...</div>
+        </header>
+
+        <section class="section" id="skills-section" style="display: none;">
+            <h2>Skills</h2>
+            <div class="skills-list"></div>
+        </section>
+
+        <section class="section" id="certifications-section" style="display: none;">
+            <h2>Certifications</h2>
+            <div class="cert-list"></div>
+        </section>
+
+        <section class="section" id="projects-section" style="display: none;">
+            <h2>Projects</h2>
+            <div class="projects"></div>
+        </section>
+    </div>
+
+    <script>
+        async function loadPortfolio() {
+            try {
+                const response = await fetch('/api/portfolio');
+                const data = await response.json();
+                
+                // Render profile
+                const profileSection = document.getElementById('profile-section');
+                const profile = data.profile || {};
+                profileSection.innerHTML = `
+                    <img src="${profile.profileImage || '/uploads/default-avatar.svg'}" alt="${profile.name}" class="profile-img" onerror="this.style.display='none'">
+                    <h1>${profile.name || 'Your Name'}</h1>
+                    <p class="title">${profile.title || 'Full Stack Developer'}</p>
+                    <p class="bio">${profile.bio || ''}</p>
+                    <div class="contact-info">
+                        ${profile.location ? `<span>📍 ${profile.location}</span>` : ''}
+                        ${profile.email ? `<a href="mailto:${profile.email}">✉️ ${profile.email}</a>` : ''}
+                        ${profile.linkedin ? `<a href="${profile.linkedin}" target="_blank">LinkedIn</a>` : ''}
+                        ${profile.github ? `<a href="${profile.github}" target="_blank">GitHub</a>` : ''}
+                    </div>
+                `;
+
+                // Render skills
+                if (data.skills && data.skills.length > 0) {
+                    const skillsSection = document.getElementById('skills-section');
+                    const skillsList = skillsSection.querySelector('.skills-list');
+                    skillsList.innerHTML = data.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
+                    skillsSection.style.display = 'block';
+                }
+
+                // Render certifications
+                if (data.certifications && data.certifications.length > 0) {
+                    const certSection = document.getElementById('certifications-section');
+                    const certList = certSection.querySelector('.cert-list');
+                    certList.innerHTML = data.certifications.map(cert => `<span class="cert-tag">${cert}</span>`).join('');
+                    certSection.style.display = 'block';
+                }
+
+                // Render projects
+                if (data.projects && data.projects.length > 0) {
+                    const projectsSection = document.getElementById('projects-section');
+                    const projectsContainer = projectsSection.querySelector('.projects');
+                    projectsContainer.innerHTML = data.projects.map(project => `
+                        <div class="project-card">
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-description">${project.description}</p>
+                            <div class="project-tech">
+                                ${(project.technologies || []).map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+                            </div>
+                            <div class="project-links">
+                                ${project.demoUrl ? `<a href="${project.demoUrl}" target="_blank">🔗 Demo</a>` : ''}
+                                ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank">💻 Repository</a>` : ''}
+                            </div>
+                        </div>
+                    `).join('');
+                    projectsSection.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error loading portfolio:', error);
+                document.getElementById('profile-section').innerHTML = '<p class="loading">Error loading portfolio data.</p>';
+            }
+        }
+
+        // Load portfolio data when page loads
+        document.addEventListener('DOMContentLoaded', loadPortfolio);
+    </script>
+
+    <!-- Vercel Speed Insights -->
+    <script>
+        window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    </script>
+    <script defer src="/_vercel/speed-insights/script.js"></script>
+</body>
+</html>
