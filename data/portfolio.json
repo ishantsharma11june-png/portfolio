@@ -1,0 +1,49 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "title": "Full Stack Developer",
+    "bio": "I design and build polished digital experiences with a focus on performance, accessibility, and user value.",
+    "location": "Your City",
+    "email": "you@example.com",
+    "linkedin": "https://www.linkedin.com/in/yourname",
+    "github": "https://github.com/yourname",
+    "profileImage": "/uploads/default-avatar.svg"
+  },
+  "skills": [
+    "Python",
+    "SQL",
+    "Power BI",
+    "Excel"
+  ],
+  "certifications": [
+    "Google Data Analytics Certificate",
+    "SQL for Data Analysis"
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "Portfolio Website",
+      "description": "A modern portfolio website built to showcase work, skills, and contact details in a clean, responsive design.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Node.js"
+      ],
+      "demoUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourname/portfolio"
+    },
+    {
+      "id": "project-2",
+      "title": "Business Dashboard",
+      "description": "A clean dashboard built to track metrics, analytics, and business performance in one interface.",
+      "technologies": [
+        "React",
+        "Chart.js",
+        "Node.js"
+      ],
+      "demoUrl": "https://example.com",
+      "repoUrl": "https://github.com/yourname/dashboard"
+    }
+  ]
+}
